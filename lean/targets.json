@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005914-7868-MaximumLatticeVolumeAtFixedLeadingEhrhartCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $b\\ge 2$, consider all lattice polytopes $P$ whose Ehrhart $h^*$-polynomial has the form\n$$\nh_P^*(t)=1+at^k+bt^{2k}\n$$\nfor integers $a\\ge 1$ and $k\\ge 2$. The exponent $k$ and the dimension of $P$ may vary. Determine the exact maximum $M(b)$ of the normalized volume $\\operatorname{vol}(P)$ over this class. Give an explicit rule for $M(b)$, prove that every such polytope satisfies $\\operatorname{vol}(P)\\le M(b)$, and prove that for every $b\\ge 2$ some such polytope attains equality.",
+          "title": "Maximum normalized volume at a fixed leading coefficient of a trinomial Ehrhart numerator",
+          "value": "The exact maximum would determine how large normalized volume can be from the leading coefficient alone within this trinomial family, with the exponent and dimension both free to vary."
+        },
+        "zh": {
+          "statement": "对每个整数 $b\\ge 2$，考虑所有 Ehrhart $h^*$ 多项式形如\n$$\nh_P^*(t)=1+at^k+bt^{2k}\n$$\n的格多面体 $P$，其中整数 $a\\ge 1$、$k\\ge 2$。指数 $k$ 与多面体的维数均可变化。求这类多面体的归一化体积 $\\operatorname{vol}(P)$ 的精确最大值 $M(b)$。给出确定 $M(b)$ 的具体规则，证明每个符合条件的多面体都满足 $\\operatorname{vol}(P)\\le M(b)$，并证明对每个 $b\\ge 2$ 都有符合条件的多面体达到等号。",
+          "title": "固定三项式 Ehrhart 分子最高次项系数时的最大归一化体积",
+          "value": "精确最大值将说明在这个三项式族中，当指数和维数均可变化时，仅由最高次项系数能够确定的最大归一化体积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Akiyoshi Tsuchiya"
+        ],
+        "locator": "Section Four, printed and PDF page fifteen, the discussion immediately after Example Four dot Five.",
+        "path": "README.md",
+        "prior_credit": "Tsuchiya’s Proposition Four dot Three supplies an upper bound depending only on the leading coefficient. His Example Four dot Five supplies a lower bound by constructing lattice simplices for every allowed exponent and leading coefficient. Trureturing’s proof of Question Four dot Six supplies a uniform linear upper bound with constant fourteen.",
+        "revision": "e9b01a8e7bc895198dc7865f767dc7d2c6e0a34b",
+        "sha256": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de"
+      },
+      "state": "preparing",
+      "target_digest": "8a5f30cdc9f7373c40fe0d45e43022d058dece61b7341c32951827d05a2b65f9"
+    }
+  }
 }
