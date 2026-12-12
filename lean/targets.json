@@ -24,6 +24,30 @@
           "value": "精确最大值将说明在这个三项式族中，当指数和维数均可变化时，仅由最高次项系数能够确定的最大归一化体积。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoints are included for both coefficients and the first exponent. The numerator of an admissible polytope has degree at least four and degree at most its dimension, so formal quantification over smaller dimensions admits no additional examples.",
+        "correspondence": {
+          "conclusion": "For each allowed leading coefficient, a natural candidate is attained by an admissible polytope and bounds the volume of every admissible polytope for that coefficient.",
+          "correspondence": "Attainment and a universal upper bound jointly characterize the unique maximum. The manuscript also asks for an explicit rule for the candidate. The Lean existential verifies the mathematical optimality conditions and leaves presentation of the rule to the solution.",
+          "definitions": "The target uses a full dimensional convex hull of finitely many integral points, the numerator of the ordinary Ehrhart series, and Euclidean volume measured in units of the standard lattice simplex.",
+          "hypotheses": "The leading coefficient is fixed and at least two. The other coefficient is a positive integer and the first exponent is at least two. The last exponent is twice that exponent. The dimension is free.",
+          "reviewer": "site-review--gWKiMWvpAG8cylidVKu55CoqdPBkDPruCKFNH8kqW0",
+          "scope": "This is the fixed-coefficient optimum indicated on page fifteen. Remark One dot Four on page two gives context for sharp bounds with prescribed exponents. The next page asks for one linear constant across all leading coefficients.",
+          "source_statement": "The discussion after Example Four dot Five on page fifteen leaves the optimal normalized volume for a fixed leading coefficient undetermined. Proposition Four dot Three and the example immediately before the discussion specify the family."
+        },
+        "dependencies": "The count is over lattice points in the nonnegative integer dilations and uses the series over the integers. The normalized-volume comparison uses the usual Euclidean volume of the standard lattice simplex.",
+        "domains": "Natural numbers encode the nonnegative dimension, coefficients, exponent, and candidate, with the required positivity bounds. Lattice coordinates are integers, their real embeddings define the hull, and its normalized volume is real.",
+        "evidence": {
+          "audit_sha256": "954cfdd5d899446a2a511d26ffd6d2fbf8b98ebddbf7bab508fa52ce94a8e7c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3e778debff117df8ec6d698da4e840b02cd9c0923951b0e93072a4393ba8f54"
+        },
+        "nonvacuity": "Example Four dot Five supplies a qualifying lattice simplex for every allowed leading coefficient and exponent. Proposition Four dot Three bounds each fixed-coefficient family and Section One identifies its volumes as integers.",
+        "preparer": "site-publication-e9b01a8e7bc895198dc7865f767dc7d2c6e0a34b",
+        "reviewer": "site-review--gWKiMWvpAG8cylidVKu55CoqdPBkDPruCKFNH8kqW0",
+        "source_sha256": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de",
+        "target_digest": "8a5f30cdc9f7373c40fe0d45e43022d058dece61b7341c32951827d05a2b65f9"
+      },
       "source": {
         "authors": [
           "Akiyoshi Tsuchiya"
@@ -34,7 +58,7 @@
         "revision": "e9b01a8e7bc895198dc7865f767dc7d2c6e0a34b",
         "sha256": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a5f30cdc9f7373c40fe0d45e43022d058dece61b7341c32951827d05a2b65f9"
     }
   }
