@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Although the ambient dimension ranges over natural numbers, the required Ehrhart degree excludes dimensions smaller than the final exponent.",
+      "clause": "lattice-polytope",
+      "conclusion": "The maximum is attained and compared using the full class of lattice polytopes described in the manuscript.",
+      "definitions": "The generators are images of integral coordinate tuples. Their real convex hull is the polytope and their affine span is the affine span of that hull.",
+      "dependencies": "Choosing a lattice basis identifies the affine lattice with the integer tuples. A finite hull of lattice points stays a finite lattice hull under this identification.",
+      "hypotheses": "The top affine span asserts full dimension in the chosen lattice coordinates. A finite generating set suffices because a lattice polytope is a hull of finitely many lattice points.",
+      "nonvacuity": "Example Four dot Five supplies full dimensional simplices in the indicated affine-lattice coordinates for every permitted parameter pair.",
+      "quantifiers": "The attainment and upper bound both use all dimensions and all eligible finite lattice generating sets through the admissible volume predicate.",
+      "scope_and_credit": "Tsuchiya uses lattice polytopes in Section One. Section Two explains that absence of a degree-one term makes the polytopes here empty simplices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dilation by zero gives the origin for a nonempty polytope, so the count at index zero agrees with the constant coefficient one.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "Equality of the entire recovered series with the trinomial fixes every coefficient, including the zero coefficients away from the three specified degrees.",
+      "definitions": "A subtype of integer tuples counts precisely the integral points in the real dilation. Multiplication by the prescribed denominator recovers the series numerator.",
+      "dependencies": "The denominator has constant coefficient one and is invertible as a formal power series, so the multiplication form expresses the displayed series identity.",
+      "hypotheses": "Full dimensional bounded lattice hulls provide finite lattice-point counts. The denominator exponent uses the same dimension as the coordinate space.",
+      "nonvacuity": "The simplices built in Example Four dot Five have the stated numerator by the repetition of each height coordinate.",
+      "quantifiers": "The coefficient count applies to every nonnegative integer dilation and to each lattice polytope in the volume family.",
+      "scope_and_credit": "The defining identity is in Section One on page one. The finite-group calculations are ways to analyze this numerator for the same polytopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the standard simplex is a singleton of volume one in the standard product measure. Admissibility already forces the Ehrhart degree to be at least four.",
+      "clause": "normalized-volume",
+      "conclusion": "The normalized volume admits comparison as a real number, and its equality to the Ehrhart numerator at one is the standard lattice volume identity.",
+      "definitions": "The simplex spanned by the origin and coordinate unit vectors has Euclidean volume reciprocal to the dimension factorial. Its use as the unit of volume gives the stated normalization.",
+      "dependencies": "The factorial normalization uses the usual simplex volume formula. The identity with the numerator at one follows from the leading coefficient of the Ehrhart polynomial.",
+      "hypotheses": "The polytopes and the standard simplex are compact measurable sets in real lattice coordinates. The denominator has finite positive measure.",
+      "nonvacuity": "The volume computed for the lattice simplex in Example Four dot Five is four times the leading coefficient plus four.",
+      "quantifiers": "The same volume normalization applies to every qualifying hull in every permitted dimension at the fixed leading coefficient.",
+      "scope_and_credit": "The normalization and evaluation identity appear in Section One. Evaluation at one describes this volume as a consequence of the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value two is included. Proposition One dot Three illustrates why removing the restriction and allowing one would change the question.",
+      "clause": "fixed-leading-coefficient",
+      "conclusion": "The candidate may depend on the leading coefficient, while comparison includes all of its admissible exponents and dimensions.",
+      "definitions": "The leading coefficient is the coefficient of the last nonzero term of the exact trinomial. The last term is at a strictly higher degree than the middle term.",
+      "dependencies": "The numerator and volume definitions connect the fixed-coefficient condition to the bounds and examples on pages fourteen and fifteen.",
+      "hypotheses": "The inequality at least two gives the same domain when the coefficient is represented by a natural number or a signed integer.",
+      "nonvacuity": "Example Four dot Five gives an admissible simplex at each coefficient in the quantified range.",
+      "quantifiers": "Each leading coefficient is universally quantified first and then held fixed for the candidate and for every comparison of admissible volumes.",
+      "scope_and_credit": "The fixed-coefficient qualifier is explicit in Tsuchiya’s discussion on page fifteen. Question Four dot Six on page sixteen has a single bound constant for all coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first exponent two and the middle coefficient one satisfy the non-strict lower bounds. The exponent one and a missing middle term are outside this family.",
+      "clause": "trinomial-family",
+      "conclusion": "The full series has the three specified terms, with the highest degree exactly twice the first nonzero positive degree.",
+      "definitions": "The indeterminate of the integer power series and the constant coefficient injection encode the two nonconstant monomials in the Ehrhart numerator.",
+      "dependencies": "The series equality uses the generating function definition of the numerator, and natural exponents distinguish zero, the first exponent and its double.",
+      "hypotheses": "The middle coefficient is at least one, the first exponent is at least two, and the outer condition makes the leading coefficient at least two.",
+      "nonvacuity": "Tsuchiya’s example supplies the exact polynomial for every allowed exponent and leading coefficient with a positive middle coefficient.",
+      "quantifiers": "Dimension, generators, positive middle coefficient, and first exponent may vary within the family for each fixed leading coefficient.",
+      "scope_and_credit": "Proposition Four dot Three and Example Four dot Five establish the boundary family used in the optimal-bound discussion after the example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum is defined for every allowed leading coefficient because the example establishes nonemptiness and the proposition establishes boundedness.",
+      "clause": "exact-maximum-characterization",
+      "conclusion": "Lean characterizes the unique optimal candidate by attainment and the universal bound. The request for an explicit rule is an additional deliverable stated in the manuscript.",
+      "definitions": "A maximum is an element of the volume family that bounds every member above. The lattice volume identity allows its value to be a natural number.",
+      "dependencies": "The basic volume identity gives integrality. A complete solution must identify the value by a rule and verify the two conditions in the frozen target.",
+      "hypotheses": "The comparison and the attainment use the same exact trinomial condition, with the exponent and dimension free and the leading coefficient held fixed.",
+      "nonvacuity": "The paper already supplies nonemptiness, integrality, and a finite upper bound, so abstract existence alone supplies only the existence part of the requested answer.",
+      "quantifiers": "One candidate is quantified per allowed leading coefficient, and all admissible real volumes for that coefficient are compared against it.",
+      "scope_and_credit": "Akiyoshi Tsuchiya identifies the sharp fixed-coefficient question on page fifteen. The later uniform bound from Trureturing restricts possible values without identifying them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, and comparing the attaining member against itself satisfies this non-strict inequality.",
+      "clause": "universal-bound",
+      "conclusion": "Every admissible volume is at most the candidate, in the upper-bound direction requested in the manuscript.",
+      "definitions": "Admissible volume is the image of the specified family under normalized volume. The predicate certifies that a real value occurs as the volume of a qualifying hull.",
+      "dependencies": "An upper bound must dominate volumes across the full union over the eligible exponents. A bound retaining an individual exponent has a different dependency.",
+      "hypotheses": "Only a hull with the exact numerator and all the specified coefficient and exponent bounds can contribute a volume to the universal comparison.",
+      "nonvacuity": "The explicit family in Example Four dot Five ensures that the universal bound is tested on admissible volumes for each leading coefficient.",
+      "quantifiers": "For the same fixed leading coefficient and attained candidate, every real volume admitted by any qualifying dimension, exponent, and hull is considered.",
+      "scope_and_credit": "Proposition Four dot Three and the fixed Trureturing theorem give upper bounds for the family. The manuscript asks for the bound at its attained optimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attainment is required at the endpoint leading coefficient two as well as at all greater coefficients.",
+      "clause": "attainment",
+      "conclusion": "A witness reaches the candidate itself, so the upper bound is attained as required by the manuscript.",
+      "definitions": "The volume predicate witnesses the dimension, generating points, middle coefficient, and exponent and then equates the normalized volume to the given real value.",
+      "dependencies": "The conjunction with the universal comparison makes the attaining value the largest allowable volume for that fixed leading coefficient.",
+      "hypotheses": "The attaining witness belongs to the same admissible family as the hulls in the comparison, with full dimension and the exact trinomial.",
+      "nonvacuity": "Example Four dot Five provides witnesses at its stated volume for the entire range. A complete answer must show attainment at the candidate it identifies.",
+      "quantifiers": "For every allowed leading coefficient there must be at least one qualifying hull whose normalized volume is the chosen candidate.",
+      "scope_and_credit": "Tsuchiya gives a lower bound by construction after Proposition Four dot Three and leaves the sharp value open in the discussion following that construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3e778debff117df8ec6d698da4e840b02cd9c0923951b0e93072a4393ba8f54",
+  "repository": "lean4human/L4H-20261212-005914-7868-MaximumLatticeVolumeAtFixedLeadingEhrhartCoefficient",
+  "reviewer_operation": "site-review--gWKiMWvpAG8cylidVKu55CoqdPBkDPruCKFNH8kqW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Tsuchiya defines the Ehrhart numerator and normalized volume on page one. Proposition Four dot Three and Example Four dot Five on pages fourteen and fifteen fix the trinomial family, bound its volumes at fixed leading coefficient, and give an example for every allowed coefficient and exponent. The discussion after the example explicitly identifies the undetermined fixed-coefficient optimum. The clauses account for the full family and the exact maximum through a common candidate, attainment, and comparison against every admissible volume. The manuscript requires an explicit rule for the value. The quantified Lean candidate expresses the optimality conditions that a supplied rule must meet. Abstract boundedness and nonemptiness establish existence of a maximum without supplying that rule. Question Four dot Six asks about a uniform linear constant and is a separate question.",
+  "source_digest": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de",
+  "target_id": "proposition"
+}

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In coordinates of its affine lattice, a $d$-dimensional lattice polytope $P$ is the full-dimensional convex hull of finitely many points of $\\mathbb{Z}^d$ in $\\mathbb{R}^d$.",
+      "id": "lattice-polytope",
+      "lean_fragment": "      let generators := realPoint d '' (vertices : Set (Fin d → ℤ))\n      let P := convexHull ℝ generators\n      affineSpan ℝ generators = ⊤ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{m\\ge 0}\\lvert mP\\cap\\mathbb{Z}^d\\rvert t^m = \\frac{h_P^*(t)}{(1-t)^{d+1}}.",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "  let ehrhartCount (d : ℕ) (P : Set (Fin d → ℝ)) (m : ℕ) : ℕ :=\n    Nat.card {z : Fin d → ℤ // realPoint d z ∈ (m : ℝ) • P}\n  let hStar (d : ℕ) (P : Set (Fin d → ℝ)) : PowerSeries ℤ :=\n    (PowerSeries.mk fun m => (ehrhartCount d P m : ℤ)) * (1 - X) ^ (d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized volume is $d!$ times the Euclidean volume in these coordinates and equals $h_P^*(1)$.",
+      "id": "normalized-volume",
+      "lean_fragment": "  let standardPoints (d : ℕ) : Fin (d + 1) → (Fin d → ℝ) :=\n    Fin.cases 0 (fun i => Pi.single i 1)\n  let standardSimplex (d : ℕ) : Set (Fin d → ℝ) :=\n    convexHull ℝ (Set.range (standardPoints d))\n  let normalizedVolume (d : ℕ) (P : Set (Fin d → ℝ)) : ℝ :=\n    (volume P).toReal / (volume (standardSimplex d)).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $b\\ge 2$, consider all lattice polytopes $P$",
+      "id": "fixed-leading-coefficient",
+      "lean_fragment": "  ∀ b : ℕ, 2 ≤ b →\n    ∃ M : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose Ehrhart $h^*$-polynomial has the form\n$$\nh_P^*(t)=1+at^k+bt^{2k}\n$$\nfor integers $a\\ge 1$ and $k\\ge 2$. The exponent $k$ and the dimension of $P$ may vary.",
+      "id": "trinomial-family",
+      "lean_fragment": "        1 ≤ a ∧ 2 ≤ k ∧\n        hStar d P = 1 + C (a : ℤ) * X ^ k + C (b : ℤ) * X ^ (2 * k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact maximum $M(b)$ of the normalized volume $\\operatorname{vol}(P)$ over this class. Give an explicit rule for $M(b)$",
+      "id": "exact-maximum-characterization",
+      "lean_fragment": "    ∃ M : ℕ,\n      admissibleVolume b (M : ℝ) ∧\n        ∀ v : ℝ, admissibleVolume b v → v ≤ (M : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that every such polytope satisfies $\\operatorname{vol}(P)\\le M(b)$",
+      "id": "universal-bound",
+      "lean_fragment": "        ∀ v : ℝ, admissibleVolume b v → v ≤ (M : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that for every $b\\ge 2$ some such polytope attains equality.",
+      "id": "attainment",
+      "lean_fragment": "      admissibleVolume b (M : ℝ) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9b01a8e7bc895198dc7865f767dc7d2c6e0a34b",
+  "reading": {
+    "en": {
+      "contribution": "A complete solution would give an explicit rule for the maximum at each allowed leading coefficient and prove both a universal upper bound by that value and its attainment. The Lean proposition specifies those two optimality conditions for a quantified candidate.",
+      "credit": "Akiyoshi Tsuchiya identified the fixed-coefficient question after Example Four dot Five. His proposition and example provide a bound and a construction. Trureturing establishes the uniform linear bound asked for in Question Four dot Six.",
+      "motivation": "Tsuchiya's construction and upper bound leave a gap at each fixed leading coefficient. The problem asks how large the normalized volume can be while the exponent and dimension vary.",
+      "statement": "For each integer $b\\ge 2$, consider all lattice polytopes $P$ whose Ehrhart $h^*$-polynomial has the form\n$$\nh_P^*(t)=1+at^k+bt^{2k}\n$$\nfor integers $a\\ge 1$ and $k\\ge 2$. The exponent $k$ and the dimension of $P$ may vary. Determine the exact maximum $M(b)$ of the normalized volume $\\operatorname{vol}(P)$ over this class. Give an explicit rule for $M(b)$, prove that every such polytope satisfies $\\operatorname{vol}(P)\\le M(b)$, and prove that for every $b\\ge 2$ some such polytope attains equality.",
+      "title": "Maximum normalized volume at a fixed leading coefficient of a trinomial Ehrhart numerator"
+    },
+    "zh": {
+      "contribution": "完整解答须给出由每个允许的最高次项系数确定最大值的具体规则，证明该值约束所有合格多面体的体积，并证明该值可达。Lean 命题对量化的候选值规定这两项最优性条件。",
+      "credit": "Akiyoshi Tsuchiya 在例四点五后指出固定系数的最优界仍待确定。他的命题和例子分别给出上界和构造。Trureturing 解答的是第四点六问所求的统一线性上界。",
+      "motivation": "Tsuchiya 的构造和上界在固定最高次项系数后仍留有差距。原题问当指数和维数均可变化时，归一化体积究竟能达到多大。",
+      "statement": "对每个整数 $b\\ge 2$，考虑所有 Ehrhart $h^*$ 多项式形如\n$$\nh_P^*(t)=1+at^k+bt^{2k}\n$$\n的格多面体 $P$，其中整数 $a\\ge 1$、$k\\ge 2$。指数 $k$ 与多面体的维数均可变化。求这类多面体的归一化体积 $\\operatorname{vol}(P)$ 的精确最大值 $M(b)$。给出确定 $M(b)$ 的具体规则，证明每个符合条件的多面体都满足 $\\operatorname{vol}(P)\\le M(b)$，并证明对每个 $b\\ge 2$ 都有符合条件的多面体达到等号。",
+      "title": "固定三项式 Ehrhart 分子最高次项系数时的最大归一化体积"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005914-7868-MaximumLatticeVolumeAtFixedLeadingEhrhartCoefficient",
+  "review_scope": {
+    "boundary_cases": "The lower endpoints are included for both coefficients and the first exponent. The numerator of an admissible polytope has degree at least four and degree at most its dimension, so formal quantification over smaller dimensions admits no additional examples.",
+    "correspondence": {
+      "conclusion": "For each allowed leading coefficient, a natural candidate is attained by an admissible polytope and bounds the volume of every admissible polytope for that coefficient.",
+      "correspondence": "Attainment and a universal upper bound jointly characterize the unique maximum. The manuscript also asks for an explicit rule for the candidate. The Lean existential verifies the mathematical optimality conditions and leaves presentation of the rule to the solution.",
+      "definitions": "The target uses a full dimensional convex hull of finitely many integral points, the numerator of the ordinary Ehrhart series, and Euclidean volume measured in units of the standard lattice simplex.",
+      "hypotheses": "The leading coefficient is fixed and at least two. The other coefficient is a positive integer and the first exponent is at least two. The last exponent is twice that exponent. The dimension is free.",
+      "reviewer": "site-review--gWKiMWvpAG8cylidVKu55CoqdPBkDPruCKFNH8kqW0",
+      "scope": "This is the fixed-coefficient optimum indicated on page fifteen. Remark One dot Four on page two gives context for sharp bounds with prescribed exponents. The next page asks for one linear constant across all leading coefficients.",
+      "source_statement": "The discussion after Example Four dot Five on page fifteen leaves the optimal normalized volume for a fixed leading coefficient undetermined. Proposition Four dot Three and the example immediately before the discussion specify the family."
+    },
+    "dependencies": "The count is over lattice points in the nonnegative integer dilations and uses the series over the integers. The normalized-volume comparison uses the usual Euclidean volume of the standard lattice simplex.",
+    "domains": "Natural numbers encode the nonnegative dimension, coefficients, exponent, and candidate, with the required positivity bounds. Lattice coordinates are integers, their real embeddings define the hull, and its normalized volume is real.",
+    "nonvacuity": "Example Four dot Five supplies a qualifying lattice simplex for every allowed leading coefficient and exponent. Proposition Four dot Three bounds each fixed-coefficient family and Section One identifies its volumes as integers.",
+    "preparer": "site-publication-e9b01a8e7bc895198dc7865f767dc7d2c6e0a34b",
+    "reviewer": "site-review--gWKiMWvpAG8cylidVKu55CoqdPBkDPruCKFNH8kqW0",
+    "source_sha256": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de",
+    "target_digest": "8a5f30cdc9f7373c40fe0d45e43022d058dece61b7341c32951827d05a2b65f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akiyoshi Tsuchiya"
+    ],
+    "locator": "Section Four, printed and PDF page fifteen, the discussion immediately after Example Four dot Five.",
+    "path": "README.md",
+    "prior_credit": "Tsuchiya’s Proposition Four dot Three supplies an upper bound depending only on the leading coefficient. His Example Four dot Five supplies a lower bound by constructing lattice simplices for every allowed exponent and leading coefficient. Trureturing’s proof of Question Four dot Six supplies a uniform linear upper bound with constant fourteen.",
+    "revision": "e9b01a8e7bc895198dc7865f767dc7d2c6e0a34b",
+    "sha256": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de"
+  },
+  "source_digest": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de",
+  "sources": {
+    "README.md": {
+      "sha256": "38db31577d554fe0a5e13fb0c31ce660a798dc2cb633d62c544d14cde9b534de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory PowerSeries\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  let realPoint (d : ℕ) (z : Fin d → ℤ) : Fin d → ℝ :=\n    fun i => (z i : ℝ)\n  let ehrhartCount (d : ℕ) (P : Set (Fin d → ℝ)) (m : ℕ) : ℕ :=\n    Nat.card {z : Fin d → ℤ // realPoint d z ∈ (m : ℝ) • P}\n  let hStar (d : ℕ) (P : Set (Fin d → ℝ)) : PowerSeries ℤ :=\n    (PowerSeries.mk fun m => (ehrhartCount d P m : ℤ)) * (1 - X) ^ (d + 1)\n  let standardPoints (d : ℕ) : Fin (d + 1) → (Fin d → ℝ) :=\n    Fin.cases 0 (fun i => Pi.single i 1)\n  let standardSimplex (d : ℕ) : Set (Fin d → ℝ) :=\n    convexHull ℝ (Set.range (standardPoints d))\n  let normalizedVolume (d : ℕ) (P : Set (Fin d → ℝ)) : ℝ :=\n    (volume P).toReal / (volume (standardSimplex d)).toReal\n  let admissibleVolume (b : ℕ) (v : ℝ) : Prop :=\n    ∃ (d : ℕ) (vertices : Finset (Fin d → ℤ)) (a k : ℕ),\n      let generators := realPoint d '' (vertices : Set (Fin d → ℤ))\n      let P := convexHull ℝ generators\n      affineSpan ℝ generators = ⊤ ∧\n        1 ≤ a ∧ 2 ≤ k ∧\n        hStar d P = 1 + C (a : ℤ) * X ^ k + C (b : ℤ) * X ^ (2 * k) ∧\n        normalizedVolume d P = v\n  ∀ b : ℕ, 2 ≤ b →\n    ∃ M : ℕ,\n      admissibleVolume b (M : ℝ) ∧\n        ∀ v : ℝ, admissibleVolume b v → v ≤ (M : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "8a5f30cdc9f7373c40fe0d45e43022d058dece61b7341c32951827d05a2b65f9"
+  },
+  "target_id": "proposition"
+}
